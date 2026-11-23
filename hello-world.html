@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101124">
+  <title>Hello, World!</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #101124;
+      color: #f8f7ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 15% 20%, #6538b844, transparent 38%),
+        radial-gradient(ellipse at 85% 80%, #00c9b544, transparent 34%),
+        linear-gradient(135deg, #101124 0%, #17182f 55%, #111d2d 100%);
+    }
+
+    .scene {
+      position: relative;
+      isolation: isolate;
+      width: min(920px, calc(100% - 40px));
+      padding: clamp(36px, 8vw, 88px) clamp(26px, 8vw, 88px);
+      text-align: center;
+    }
+
+    .scene::before,
+    .scene::after {
+      position: absolute;
+      z-index: -1;
+      content: "";
+      border: 1px solid #ffffff17;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .scene::before {
+      width: 440px;
+      height: 440px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 90px #8c64ff17, inset 0 0 80px #8c64ff0d;
+    }
+
+    .scene::after {
+      width: 550px;
+      height: 550px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border-color: #ffffff0b;
+    }
+
+    .spark {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 18px 5px #a98bff99;
+      animation: twinkle 3s ease-in-out infinite;
+    }
+    .spark.one { top: 12%; left: 18%; }
+    .spark.two { top: 24%; right: 13%; width: 5px; height: 5px; animation-delay: .8s; }
+    .spark.three { bottom: 15%; left: 26%; width: 4px; height: 4px; animation-delay: 1.5s; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 22px;
+      padding: 9px 14px;
+      border: 1px solid #ffffff20;
+      border-radius: 999px;
+      background: #ffffff09;
+      color: #c9c6e5;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+      backdrop-filter: blur(12px);
+    }
+
+    .eyebrow span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #6cf0cd;
+      box-shadow: 0 0 12px #6cf0cd;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(64px, 12vw, 126px);
+      font-weight: 800;
+      letter-spacing: -.075em;
+      line-height: .98;
+      background: linear-gradient(110deg, #fff 12%, #d9d0ff 48%, #83f4df 92%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 12px 36px #a991ff30);
+    }
+
+    .subtitle {
+      margin: 25px 0 0;
+      color: #aaaac4;
+      font-size: clamp(15px, 2.2vw, 19px);
+      letter-spacing: .015em;
+    }
+
+    .rule {
+      width: 74px;
+      height: 2px;
+      margin: 34px auto 0;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #a68aff, #6cf0cd);
+      box-shadow: 0 0 18px #8c77ff88;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: .45; transform: scale(.8); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+
+    @media (max-width: 520px) {
+      .scene::before { width: 290px; height: 290px; }
+      .scene::after { width: 370px; height: 370px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="scene">
+    <span class="spark one" aria-hidden="true"></span>
+    <span class="spark two" aria-hidden="true"></span>
+    <span class="spark three" aria-hidden="true"></span>
+    <p class="eyebrow"><span aria-hidden="true"></span> A little something to begin</p>
+    <h1>Hello,<br>World!</h1>
+    <p class="subtitle">Every great idea starts with a first line.</p>
+    <div class="rule" aria-hidden="true"></div>
+  </main>
+</body>
+</html>
