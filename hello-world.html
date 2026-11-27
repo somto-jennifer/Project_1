@@ -93,6 +93,34 @@
       backdrop-filter: blur(12px);
     }
 
+    .site-nav {
+      position: fixed;
+      top: 24px;
+      right: 28px;
+      display: flex;
+      gap: 8px;
+      padding: 6px;
+      border: 1px solid #ffffff1c;
+      border-radius: 999px;
+      background: #10112499;
+      backdrop-filter: blur(16px);
+    }
+
+    .site-nav a {
+      padding: 10px 14px;
+      border-radius: 999px;
+      color: #d6d4e8;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background .2s ease, color .2s ease;
+    }
+
+    .site-nav a:hover, .site-nav a[aria-current="page"] {
+      background: #ffffff16;
+      color: #fff;
+    }
+
     .eyebrow span {
       width: 7px;
       height: 7px;
@@ -136,6 +164,8 @@
     }
 
     @media (max-width: 520px) {
+      .site-nav { top: 14px; right: 14px; left: 14px; justify-content: center; }
+      .site-nav a { padding: 9px 12px; }
       .scene::before { width: 290px; height: 290px; }
       .scene::after { width: 370px; height: 370px; }
     }
@@ -146,6 +176,11 @@
   </style>
 </head>
 <body>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="hello-world.html" aria-current="page">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
   <main class="scene">
     <span class="spark one" aria-hidden="true"></span>
     <span class="spark two" aria-hidden="true"></span>
